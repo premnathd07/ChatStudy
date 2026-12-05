@@ -73,7 +73,9 @@ Client-server chat applications are versatile tools that facilitate real-time co
 
 Client-server chat applications are foundational to real-time communication over networks. They incorporate principles of socket programming, communication protocols, and security mechanisms to provide a seamless user experience. Understanding the basics of client-server chat applications is essential for developers involved in networked application development, as they form the backbone of various collaborative communication systems. As technology evolves, chat applications continue to adapt, incorporating new features and technologies to enhance user interaction and connectivity.
 
-## PROGRAM: server-side.py
+## PROGRAM:
+
+## server-sidepy
 ```
 import socket
 from base64 import decode
@@ -100,7 +102,7 @@ while not done:
 client.close()
 server.close()
 ```
-## client-side.py
+## client.py
 ```
 import socket
 
@@ -123,7 +125,9 @@ while not done:
 
 client.close()
 ```
-## OUTPUT: server-side: 
+## OUTPUT:
+
+## server-side: 
 <img width="1913" height="1078" alt="image" src="https://github.com/user-attachments/assets/3e411fea-7bf2-44d9-8195-117c0c1e81eb" />
 client-side
 <img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/0725a068-fe7d-489e-a18f-0cc053ec9969" />
