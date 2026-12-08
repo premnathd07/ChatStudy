@@ -77,60 +77,42 @@ Client-server chat applications are foundational to real-time communication over
 
 ## server-sidepy
 ```
-import socket
-from base64 import decode
-from operator import truediv
-
-server =socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-server.bind(('localhost', 9999))
-server.listen()
-client,addr=server.accept()
-
-done = False
-
-while not done:
-    msg = client.recv(1024).decode('utf-8')
-
-    if msg == 'quit':
-        done = True
-    else:
-        print(msg)
-
-    client.send(input("Message ").encode('utf-8'))
-
-
-client.close()
-server.close()
+import socket 
+s=socket.socket() 
+s.bind(('localhost',8000)) 
+s.listen(5) 
+c,addr=s.accept() 
+while True: 
+    i=input("Enter a data: ") 
+    c.send(i.encode()) 
+    ack=c.recv(1024).decode() 
+    if ack: 
+        print(ack) 
+        continue 
+    else: 
+        c.close() 
+        break 
 ```
 ## client.py
 ```
-import socket
-
-client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-
-client.connect(("localhost", 9999))
-
-done=False
-
-while not done:
-    client.send(input("Message ").encode('utf-8'))
-    msg = client.recv(1024).decode('utf-8')
-
-    if msg == 'quit':
-        done=True
-    else:
-        print(msg)
-
-
-
-client.close()
+import socket 
+s=socket.socket() 
+s.connect(('localhost',8000)) 
+while True: 
+    data=s.recv(1024).decode() 
+    if not data: 
+        break 
+    print(data) 
+    s.send("Acknowledgement Recived".encode()) 
 ```
 ## OUTPUT:
 
-## server-side: 
-<img width="1913" height="1078" alt="image" src="https://github.com/user-attachments/assets/3e411fea-7bf2-44d9-8195-117c0c1e81eb" />
-client-side
-<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/0725a068-fe7d-489e-a18f-0cc053ec9969" />
+## server: 
+
+<img width="666" height="238" alt="image" src="https://github.com/user-attachments/assets/ab6a1f82-966d-4792-99a0-bba29ba6e86a" />
+
+## client:
+<img width="677" height="222" alt="image" src="https://github.com/user-attachments/assets/484b350d-4e44-4293-9caa-4205b50b36e3" />
 
 ## Result:
 
