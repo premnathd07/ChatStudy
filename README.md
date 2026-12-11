@@ -73,48 +73,64 @@ Client-server chat applications are versatile tools that facilitate real-time co
 
 Client-server chat applications are foundational to real-time communication over networks. They incorporate principles of socket programming, communication protocols, and security mechanisms to provide a seamless user experience. Understanding the basics of client-server chat applications is essential for developers involved in networked application development, as they form the backbone of various collaborative communication systems. As technology evolves, chat applications continue to adapt, incorporating new features and technologies to enhance user interaction and connectivity.
 
-## PROGRAM:
-
-## server-sidepy
+## Program:
+client 
 ```
-import socket 
-s=socket.socket() 
-s.bind(('localhost',8000)) 
-s.listen(5) 
-c,addr=s.accept() 
-while True: 
-    i=input("Enter a data: ") 
-    c.send(i.encode()) 
-    ack=c.recv(1024).decode() 
-    if ack: 
-        print(ack) 
-        continue 
-    else: 
-        c.close() 
-        break 
-```
-## client.py
-```
-import socket 
-s=socket.socket() 
-s.connect(('localhost',8000)) 
-while True: 
-    data=s.recv(1024).decode() 
-    if not data: 
-        break 
-    print(data) 
-    s.send("Acknowledgement Recived".encode()) 
-```
-## OUTPUT:
 
-## server: 
+import socket
 
-<img width="666" height="238" alt="image" src="https://github.com/user-attachments/assets/ab6a1f82-966d-4792-99a0-bba29ba6e86a" />
+client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 
-## client:
-<img width="677" height="222" alt="image" src="https://github.com/user-attachments/assets/484b350d-4e44-4293-9caa-4205b50b36e3" />
+client.connect(("127.0.0.1", 65432))
+
+done=False
+
+while not done:
+    client.send(input("Message ").encode('utf-8'))
+    msg = client.recv(1024).decode('utf-8')
+
+    if msg == 'quit':
+        done=True
+    else:
+        print(msg)
+
+
+
+client.close()
+client
+```
+Server
+```
+import socket
+from base64 import decode
+from operator import truediv
+
+server =socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+server.bind(("127.0.0.1", 65432))
+server.listen()
+client,addr=server.accept()
+
+done = False
+
+while not done:
+    msg = client.recv(1024).decode('utf-8')
+
+    if msg == 'quit':
+        done = True
+    else:
+        print(msg)
+
+    client.send(input("Message ").encode('utf-8'))
+
+
+client.close()
+server.close()
+```
+## Output:
+<img width="1220" height="410" alt="image" src="https://github.com/user-attachments/assets/043eb578-1766-4d0a-9f2d-7e305f4bd62d" />
+
+
 
 ## Result:
 
 Thus the study on Client Server Chat Applications has been performed
-
